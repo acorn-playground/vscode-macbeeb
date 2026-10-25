@@ -7,8 +7,8 @@ memory, disassembly, and watchpoints (data breakpoints) on any address. It
 talks to MacBeeb over the Debug Adapter Protocol on localhost port 6502
 (Settings > Debugging in MacBeeb).
 
-**You need [MacBeeb](https://github.com/JamesRandall/macbeeb), the BBC
-Micro emulator for the Mac** ([download](https://github.com/JamesRandall/macbeeb/releases/latest);
+**You need [MacBeeb](https://github.com/acorn-playground/macbeeb), the BBC
+Micro emulator for the Mac** ([download](https://github.com/acorn-playground/macbeeb/releases/latest);
 macOS 26). The extension starts it if it isn't running. MacBeeb assembles
 BeebAsm and Baron sources itself, so for those there's nothing else to
 install.
@@ -61,7 +61,7 @@ settings if you have it: `baron.sourceFiles`, `baron.buildArgs` and
 binding). Its Run in Emulator can use MacBeeb too: set `baron.emulatorPath`
 to `open` and `baron.emulatorArgs` to `["-a", "MacBeeb", "${image}"]`.
 
-With ca65/ld65, build and ask for debug info (see [Examples/hello-ca65](https://github.com/JamesRandall/macbeeb/tree/main/Examples/hello-ca65) in MacBeeb):
+With ca65/ld65, build and ask for debug info (see [Examples/hello-ca65](https://github.com/acorn-playground/macbeeb/tree/main/Examples/hello-ca65) in MacBeeb):
 
     ca65 -g hello.s -o hello.o
     ld65 -C bbc.cfg -o hello.bin --dbgfile hello.dbg hello.o
@@ -99,7 +99,7 @@ FN calls; the Variables view has BASIC's variables, LOCALs first; the debug
 console and hovers evaluate BASIC expressions. Turn on the BASIC errors
 exception breakpoint to stop where an error happens. `stopOnEntry` stops
 at the first statement. With `secondProcessor`, BASIC runs there and is
-debugged there. See [Examples/hello-basic](https://github.com/JamesRandall/macbeeb/tree/main/Examples/hello-basic) in MacBeeb.
+debugged there. See [Examples/hello-basic](https://github.com/acorn-playground/macbeeb/tree/main/Examples/hello-basic) in MacBeeb.
 
 The CPUs appear as threads (the host, and the second processor if fitted).
 In the debug console, expressions use registers, flags, symbols and memory:
